@@ -15,7 +15,9 @@ The web interface uses **Angular i18n** with **ngx-translate** to manage multi-l
 - 🇮🇹 **Italian (it)**
 - 🇷🇴 **Romanian (ro)**
 - 🇵🇱 **Polish (pl)**
+- 🇧🇬 **Bulgarian (bg)**
 - 🇩🇰 **Danish (da)**
+- 🇨🇳 **Chinese, Simplified (zh-CN)**
 
 ## File Structure
 
@@ -115,7 +117,7 @@ this.translate.get('COMMON.SAVE').subscribe(translation => {
 
 ## Language Selector
 
-The language selector is available in the header and uses **NgRx Store** for state management.
+The language selector is available on the Settings page and uses **NgRx Store** for state management.
 
 ### Component: `LanguageSelectorComponent`
 - **Location**: `src/app/@i18n/container/language-selector/`
@@ -131,7 +133,7 @@ The following is an example of adding the Portuguese (pt) language.
 ### 1. Update the Model
 In `src/app/@i18n/models/language.model.ts`:
 ```typescript
-export type Language = 'fr' | 'en' | 'de' | 'es' | 'it' | 'ro' | 'pl' | 'da' | 'pt';
+export type Language = 'fr' | 'en' | 'de' | 'es' | 'it' | 'ro' | 'pl' | 'bg' | 'da' | 'zh-CN' | 'pt';
 ```
 
 ### 2. Create Translation File
@@ -140,8 +142,9 @@ Create `src/assets/i18n/pt.json` with all translated keys.
 ### 3. Update the Application
 In `src/app/app.component.ts`:
 ```typescript
-translate.addLangs(['en', 'fr', 'es', 'de', 'it', 'ro', 'pl', 'da', 'pt']);
+translate.addLangs(['en', 'fr', 'es', 'de', 'it', 'ro', 'pl', 'bg', 'da', 'zh-CN', 'pt']);
 ```
+Update the same list in `src/app/app.component.spec.ts`.
 
 ### 4. Add Option to Selector
 In `language-selector.component.html`:
@@ -151,6 +154,15 @@ In `language-selector.component.html`:
   Português
 </nb-option>
 ```
+
+### 5. Add to the Release Build
+In `.github/workflows/build.yml` (repository root), step "Insert Version":
+```bash
+for l in de en es fr it pl ro bg da zh-CN pt; do
+```
+The release build renames the listed files to include the commit hash. The
+labels of a language missing here do not load in a release; local builds are not
+affected.
 
 ## Adding a New Translation
 
@@ -197,7 +209,7 @@ npm run i18n:check
 
 ### Test Language Switching
 1. Start the application: `npm start`
-2. Use the language selector in the header
+2. Use the language selector on the Settings page
 3. Verify that all texts change
 
 ## Performance
